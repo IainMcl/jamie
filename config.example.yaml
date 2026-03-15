@@ -1,0 +1,49 @@
+ai:
+  model: claude-sonnet-4-20250514
+  api_key: ${JAMIE_ANTHROPIC_API_KEY}
+
+source_control:
+  - adapter: github
+    token: ${JAMIE_GITHUB_TOKEN}
+    webhook_secret: ${JAMIE_GITHUB_WEBHOOK_SECRET}
+    # smee_url: https://smee.io/your-channel  # for local webhook forwarding
+    watched_repos:
+      - org/repo1
+
+monitoring:
+  # - adapter: sentry
+  #   auth_token: ${JAMIE_SENTRY_AUTH_TOKEN}
+  #   org: my-org
+  #   projects: [api, web]
+  # - adapter: datadog
+  #   api_key: ${JAMIE_DATADOG_API_KEY}
+  #   app_key: ${JAMIE_DATADOG_APP_KEY}
+  #   services: [api-service]
+
+work_tracking:
+  # - adapter: jira
+  #   base_url: https://mycompany.atlassian.net
+  #   email: me@company.com
+  #   api_token: ${JAMIE_JIRA_API_TOKEN}
+  #   project: PROJ
+  #   assignee: me
+
+notifications:
+  channels:
+    - adapter: terminal
+    # - adapter: macos
+    # - adapter: slack
+    #   webhook_url: ${JAMIE_SLACK_WEBHOOK_URL}
+    #   channel: "#dev-notifications"
+    # - adapter: github_comment
+
+schedule:
+  health_report_cron: "0 9 * * *"
+  work_check_cron: "0 9 * * 1-5"
+  monitoring_poll_interval_min: 5
+  deploy_watch_duration_min: 30
+  deploy_watch_interval_min: 2
+
+beads:
+  dev_db: jamie-dev
+  ops_db: jamie-ops
